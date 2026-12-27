@@ -76,7 +76,7 @@ class Seat {
   /// Whether this seat is a wheelchair-accessible spot, as a fixed property
   /// of the seat itself - independent of [status], which for UCI collapses
   /// to plain `occupied` when an accessibility seat happens to be taken for
-  /// this particular showing (see uci_seat_map_parser.dart). Occupancy
+  /// this particular showing (see webtic_seat_map_parser.dart). Occupancy
   /// counts need this separate flag to exclude accessibility seats
   /// consistently, not just the ones that happen to still be free.
   final bool isAccessibility;

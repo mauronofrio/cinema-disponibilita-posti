@@ -5,7 +5,7 @@ import '../parsing_utils.dart';
 
 /// Bundles both raw response bodies into one argument so parsing can still
 /// happen in a single `compute()` call - same reasoning as
-/// [UciSeatMapPayload]/`SeatMap.fromApiResponseJson`.
+/// `SeatMap.fromApiResponseJson`.
 class WebticSeatMapPayload {
   const WebticSeatMapPayload({
     required this.mapSeatsResponseBody,
@@ -76,10 +76,8 @@ SeatStatus _statusFor(String seatType, bool isOccupied) {
 /// chain.
 ///
 /// Field names are the platform's own native Italian ones (`fila`,
-/// `colonna`, `idposto`, `tipologia`, `settore`) - distinct from
-/// `uci_seat_map_parser.dart`, which reads the English names UCI's own
-/// Webtic proxy translates them to, even though both describe the same
-/// underlying seats.
+/// `colonna`, `idposto`, `tipologia`, `settore`). UCI rooms
+/// are parsed here too: same service, same shape.
 SeatMap parseWebticSeatMap(WebticSeatMapPayload payload) {
   final mapSeatsJson =
       json.decode(payload.mapSeatsResponseBody) as Map<String, dynamic>;
@@ -168,10 +166,8 @@ SeatMap parseWebticSeatMap(WebticSeatMapPayload payload) {
         isPermanentlyReserved: seatType == 'RISERVATO',
       );
     }
-    // Same bug UCI's own Webtic proxy already had (see
-    // uci_seat_map_parser.dart's rowLabelByMajorityPrefix doc comment) on
-    // the same underlying secure.webtic.it backend, reachable natively
-    // here on Notorious/Giometti/Cineplexx rooms too: `idposto`'s prefix
+    // First seen live at UCI Bicocca Milano, where row "G" starts with two
+    // "HX" wheelchair seats (see rowLabelByMajorityPrefix): `idposto`'s prefix
     // isn't reliably the row's own real label when read off just the
     // first seat, since a row's accessibility seat(s) can sort ahead of
     // its regular ones in the raw array.

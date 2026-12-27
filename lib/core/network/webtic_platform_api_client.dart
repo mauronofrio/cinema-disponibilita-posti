@@ -9,11 +9,8 @@ import 'dio_error.dart';
 
 /// Client for the generic "Webtic" ticketing platform, as called *directly*
 /// by a chain's own front-end site (confirmed live for Notorious Cinemas'
-/// classic `cvu/modules` front end - see PROJECT_NOTES.md). Distinct from
-/// `webtic_api_client.dart`, which talks to UCI's own English-translating
-/// Cloud Run proxy in front of the same underlying backend, not this raw
-/// surface - the two are not interchangeable even though both ultimately
-/// reach the same `secure.webtic.it` infrastructure.
+/// classic `cvu/modules` front end - see PROJECT_NOTES.md). UCI's
+/// seat maps come from here too, since UCI closed its own proxy to it.
 /// This raw native endpoint (`wtjsonservices.ashx`, called from
 /// [WebticPlatformApiClient._postWtService]) reports its own logical
 /// failures (bad id, expired performance...) as a normal HTTP 200 with
@@ -21,13 +18,7 @@ import 'dio_error.dart';
 /// those never reach a `DioException` at all. Every real response sampled so
 /// far (`getMapSeats`/`getOccupancy` fixtures across Notorious/Giometti/
 /// Cineplexx) has `StatusOk: true` with an empty `Message`, but the field is
-/// there precisely for the failure case. This is the same kind of check
-/// `webtic_api_client.dart`'s `_checkedBody` already does for UCI's own
-/// WebTic Api2 proxy - same underlying `secure.webtic.it` platform, but a
-/// different response shape here (`userdata.StatusOk`/`userdata.Message`,
-/// not `Status.Success`/`Status.Message`), so it isn't the literal same
-/// function, just the same defensive idea applied to this endpoint's own
-/// JSON.
+/// there precisely for the failure case.
 String _checkedWtServiceBody(String raw) {
   final decoded = json.decode(raw);
   final userdata = decoded is Map ? decoded['userdata'] : null;

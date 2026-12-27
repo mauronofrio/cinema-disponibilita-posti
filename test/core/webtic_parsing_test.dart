@@ -264,12 +264,9 @@ void main() {
         // Every real fixture checked so far happens to have a stable
         // idposto prefix across a whole physical row, so this can't be
         // reproduced off one of them - but this is exactly the shape that
-        // bit UCI's own Webtic proxy live (see uci_seat_map_parser.dart:
-        // UCI Bicocca Milano's row "G" had its two wheelchair seats,
-        // prefixed "HX", sort ahead of the other 12 "G/..." seats). Both
-        // parsers read the same secure.webtic.it backend - UCI through a
-        // translating proxy, this one natively - so the same raw shape is
-        // reachable here too. `seatsInRow.first` would read this row's
+        // was seen live at UCI Bicocca Milano: row "G" had its two
+        // wheelchair seats, prefixed "HX", sort ahead of the other 12
+        // "G/..." seats. `seatsInRow.first` would read this row's
         // label as "HX"; the majority-vote fix must read "G".
         const mapSeatsJson = '''
         {"DS":{"MapSeats":{"posti":[
