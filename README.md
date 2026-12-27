@@ -26,16 +26,16 @@ Nata per risolvere due fastidi delle app ufficiali: l'etichetta "oggi" che a vol
 ## Cinema supportati
 
 <!-- cinema-counts:start -->
-**598 cinema supportati** · The Space 35 · UCI 33 · 18tickets 203 · Webtic 305 · 2Tickets 22
+**598 cinema supportati** · The Space 35 · UCI 32 · 18tickets 203 · Webtic 306 · 2Tickets 22
 <!-- cinema-counts:end -->
 
 | Catena | Copertura |
 |---|---|
 | The Space Cinema | 35 sale in tutta Italia |
-| UCI Cinemas | 33 sale in tutta Italia |
+| UCI Cinemas | 32 sale in tutta Italia |
 | Cinema indipendenti sulla piattaforma "18tickets.net" | RedCarpet Cinema (Monopoli), Multicinema Galleria (Bari), Anteo spazioCinema (Lombardia), Circuito Cinema (Bologna, Roma, Napoli, Firenze, Torino), Pop Up Cinema (Bologna), Multisala Impero (Varese), Multisala Massimo (Lecce), Cinemazero (Pordenone), Andromeda (Roma, Brindisi, Zumpano), Multisala Paolillo (Barletta), Multicinema Mangiatordi (Altamura), Pixel Cinema (Santeramo in Colle), Metropolis Multicine (Mola di Bari), Cinema Moderno e Ciak (Maglie), Spazio Alfieri e Flora (Firenze), Cosenza Cinema (Citrigno, Italia, Unical), Kinemax (Monfalcone), Cinecity (Lignano Sabbiadoro), Cine Teatro Eden (Termini Imerese), Cinema Golden (Marsala), altri cinema indipendenti nel Lazio (Roma, Rieti, Aprilia, Latina, Tarquinia, Frascati, Genzano, Velletri), in Veneto (Padova, Vicenza, Venezia, Verona), a Genova, Trento, Udine, Napoli, Bergamo, Palermo, L'Aquila, Avezzano, Spoltore, Silvi, Benevento, Afragola, Andria, Lecce (Db Arena) e in altre città sparse (Civitavecchia, Catanzaro, Praia a Mare, Olbia, Alessandria, Ovada, Pavia, Suzzara, Carpi, Savona, La Spezia, Lerici, Carrara, Capalbio, Paderno Dugnano, Concordia Sagittaria, San Daniele del Friuli, Romano di Lombardia, Calusco d'Adda, Taranto, Ancona, Fabriano, Sassari, Torino, Gavirate, Belluno, Mercogliano, Ladispoli, Gorizia, Milano) |
 | Cinema indipendenti sulla piattaforma "2Tickets.it" | Cine Teatro Norba (Conversano), Multisala Vignola (Polignano a Mare), Cinema Teatro Orfeo (Taranto), Farnese ArtHouse Cinema e Cinema delle Provincie (Roma), Cinema Ariston (Trieste), Cinema Teatro Ariston (Gaeta), Multisala Grillo e Cinema Eden (Mazara del Vallo), Multisala Centrale (Volterra), Cinema Margherita (Acireale), Multisala King e Arena Adua (Catania), Cinema Moderno (Mascalucia), Multisala Badia Grande (Sciacca), Cineteatro San Timoteo (Casal Palocco), Teatro Busnelli (Dueville), Cinema Due Torri e Cineteatro Don Bosco (Potenza), Cinema Tartaro (Galatina), Teatro Bismantova (Castelnovo ne' Monti), Cinema Teatro Multisala Moderno (Anzio) |
-| Notorious Cinemas, Giometti Cinema, Il Regno del Cinema, Cineplexx, Movie Planet, Madison Cinemas e altri (piattaforma "Webtic") | Notorious: 9 sale. Giometti: 11 sale in Marche/Toscana/Emilia-Romagna. Il Regno del Cinema: 6 sale a Brescia/Crema/Milano. Cineplexx: 2 sale in Alto Adige. Movie Planet: 3 sale (Parona, Borgo Vercelli, Vercelli). Madison Cinemas: 4 sale (Grottaferrata, Iglesias, Roma, Pianoro-Bologna). Altre sale indipendenti a Roma (Adriano, Atlantic, Europa, Savoy, Trevignano Romano), Viareggio (Centrale, Goldoni), Mantova (Cinecity, Mignon), Arese, Ascoli Piceno, La Spezia, Cefalù, Grosseto, e a Milano (Cinema Ducale, Arcobaleno Film Center, Orfeo Multisala, Plinius Multisala), Firenze, Pisa, Palermo (Marconi), più Nuovo Eden a Brescia. Dall'elenco del portale webtic.it: Cinelandia (12 sale), ePlanet (7 in Sicilia), The Screen Cinemas (5), Arcadia (4), Starplex (4), Cinepark (3), altre sale Movie Planet e circa 200 cinema indipendenti in tutta Italia |
+| Notorious Cinemas, Giometti Cinema, Il Regno del Cinema, Cineplexx, Movie Planet, Madison Cinemas e altri (piattaforma "Webtic") | Notorious: 9 sale. Giometti: 11 sale in Marche/Toscana/Emilia-Romagna. Il Regno del Cinema: 6 sale a Brescia/Crema/Milano. Cineplexx: 2 sale in Alto Adige. Movie Planet: 3 sale (Parona, Borgo Vercelli, Vercelli). Madison Cinemas: 4 sale (Grottaferrata, Iglesias, Roma, Pianoro-Bologna). Altre sale indipendenti a Roma (Adriano, Atlantic, Europa, Savoy, Trevignano Romano), Viareggio (Centrale, Goldoni), Mantova (Cinecity, Mignon), Arese, Ascoli Piceno, La Spezia, Cefalù, Grosseto, e a Milano (Cinema Ducale, Arcobaleno Film Center, Orfeo Multisala, Plinius Multisala), Firenze, Pisa, Palermo (Marconi), Red Carpet Cinema (Matera), più Nuovo Eden a Brescia. Dall'elenco del portale webtic.it: Cinelandia (12 sale), ePlanet (7 in Sicilia), The Screen Cinemas (5), Arcadia (4), Starplex (4), Cinepark (3), altre sale Movie Planet e circa 200 cinema indipendenti in tutta Italia |
 
 Ognuna di queste catene parla un'API diversa (alcune un JSON pulito, altre solo HTML/SVG server-renderizzato) - vedi `PROJECT_NOTES.md` (locale, non versionato) per i dettagli del reverse engineering di ciascuna.
 
@@ -71,7 +71,7 @@ Altri `--dart-define` opzionali: `VERIFY_FILE` (default `assets/cinemas.json`), 
 
 - Fare il push di `master` (con l'`assets/cinemas.json` definitivo) **prima** di pubblicare l'APK o di provare una build release su un dispositivo: l'app scarica l'elenco dei cinema proprio da quel file.
 - Non rinominare mai il branch `master` e non spostare `assets/cinemas.json`: le app già installate leggono quell'URL esatto e non possono essere aggiornate.
-- Per nascondere un cinema, aggiungere `"minAppVersion"` alla sua voce invece di cancellarla: una voce cancellata dall'elenco remoto torna comunque visibile nelle app che la includono già.
+- Per nascondere un cinema, aggiungere `"minAppVersion"` alla sua voce (`"999.0.0"` se ha chiuso) invece di cancellarla: una voce cancellata dall'elenco remoto torna comunque visibile nelle app che la includono già.
 
 ## Sostieni il progetto
 

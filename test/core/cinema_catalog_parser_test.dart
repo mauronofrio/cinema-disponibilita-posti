@@ -38,9 +38,12 @@ List<String> _ids(String body, {String appVersion = '1.0.8'}) => [
 ];
 
 void main() {
-  test('the real bundled catalog parses completely - no entry is dropped', () {
+  test('the real bundled catalog parses completely - no entry is dropped, '
+      'except closed venues hidden on purpose ("999.0.0")', () {
     final raw = File('assets/cinemas.json').readAsStringSync();
-    final all = jsonDecode(raw) as List<dynamic>;
+    final all = (jsonDecode(raw) as List<dynamic>)
+        .where((e) => (e as Map)['minAppVersion'] != '999.0.0')
+        .toList();
     expect(
       parseCinemaCatalog(raw, appVersion: _pubspecVersion()),
       hasLength(all.length),

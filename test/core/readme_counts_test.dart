@@ -5,8 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Must produce exactly what tools/update_readme_counts.py writes.
 String expectedBlock() {
-  final entries = jsonDecode(File('assets/cinemas.json').readAsStringSync())
-      as List<dynamic>;
+  final entries =
+      (jsonDecode(File('assets/cinemas.json').readAsStringSync())
+              as List<dynamic>)
+          .where((e) => (e as Map)['minAppVersion'] != '999.0.0')
+          .toList();
   final counts = <String, int>{};
   for (final e in entries.cast<Map<String, dynamic>>()) {
     final chain = (e['chain'] as String?) ?? 'theSpace';

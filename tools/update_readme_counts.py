@@ -4,7 +4,11 @@ until you do."""
 import json
 import re
 
-entries = json.load(open("assets/cinemas.json", encoding="utf-8"))
+# "999.0.0" hides a closed venue from every app version: not a supported one.
+entries = [
+    e for e in json.load(open("assets/cinemas.json", encoding="utf-8"))
+    if e.get("minAppVersion") != "999.0.0"
+]
 counts = {}
 for e in entries:
     chain = e.get("chain") or "theSpace"
