@@ -154,7 +154,7 @@ class FilmCard extends ConsumerWidget {
                         _ChipsWrap(
                           sessions: split.beside,
                           now: now,
-                          canOpenSeatMap: cinema.hasSeatMap,
+                          cinema: cinema,
                           onTapSession: onTapSession,
                         ),
                       ],
@@ -175,7 +175,7 @@ class FilmCard extends ConsumerWidget {
               _SessionsByLanguage(
                 sessions: split?.below ?? sessions,
                 now: now,
-                canOpenSeatMap: cinema.hasSeatMap,
+                cinema: cinema,
                 onTapSession: onTapSession,
               ),
             ],
@@ -236,13 +236,13 @@ class _SessionsByLanguage extends StatelessWidget {
   const _SessionsByLanguage({
     required this.sessions,
     required this.now,
-    required this.canOpenSeatMap,
+    required this.cinema,
     required this.onTapSession,
   });
 
   final List<Session> sessions;
   final DateTime now;
-  final bool canOpenSeatMap;
+  final Cinema cinema;
   final ValueChanged<Session> onTapSession;
 
   @override
@@ -259,7 +259,7 @@ class _SessionsByLanguage extends StatelessWidget {
       return _ChipsWrap(
         sessions: sessions,
         now: now,
-        canOpenSeatMap: canOpenSeatMap,
+        cinema: cinema,
         onTapSession: onTapSession,
       );
     }
@@ -285,7 +285,7 @@ class _SessionsByLanguage extends StatelessWidget {
           _ChipsWrap(
             sessions: entries[i].value,
             now: now,
-            canOpenSeatMap: canOpenSeatMap,
+            cinema: cinema,
             onTapSession: onTapSession,
           ),
         ],
@@ -298,13 +298,13 @@ class _ChipsWrap extends StatelessWidget {
   const _ChipsWrap({
     required this.sessions,
     required this.now,
-    required this.canOpenSeatMap,
+    required this.cinema,
     required this.onTapSession,
   });
 
   final List<Session> sessions;
   final DateTime now;
-  final bool canOpenSeatMap;
+  final Cinema cinema;
   final ValueChanged<Session> onTapSession;
 
   @override
@@ -315,8 +315,8 @@ class _ChipsWrap extends StatelessWidget {
       children: sessions.map((session) {
         return _SessionTimeChip(
           session: session,
-          isPast: now.isAfter(session.startTime),
-          canOpenSeatMap: canOpenSeatMap,
+          isPast: cinema.isSeatMapClosed(session.startTime, now),
+          canOpenSeatMap: cinema.hasSeatMap,
           onTap: () => onTapSession(session),
         );
       }).toList(),
@@ -340,8 +340,8 @@ class _SessionTimeChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final soldOut = session.isSoldOut;
-    // Once a showtime has started, the seats endpoint stops returning
-    // availability for it - so the time is kept visible (still useful as a
+    // Once a showtime is too far along (see Cinema.isSeatMapClosed), its
+    // seats are no longer offered - so the time is kept visible (still useful as a
     // record of the day's programme) but is no longer tappable, distinct
     // from "sold out" which is a different, still-relevant state. A cinema
     // with no seat map at all (see Cinema.hasSeatMap) disables every chip

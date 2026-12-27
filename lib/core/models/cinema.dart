@@ -245,8 +245,7 @@ class Cinema {
   /// The id the shared "Webtic" ticketing backend uses for this venue -
   /// called `IDWEBTIC` on [CinemaChain.webtic] chains' own `getCinema` list
   /// and `LocalId` in every `secure.webtic.it` call. For [CinemaChain.uci]
-  /// this is the same concept via its own English-translating proxy in
-  /// front of the same backend (see `webtic_api_client.dart`) - unrelated
+  /// this is the same id on the same backend (seat maps only) - unrelated
   /// to [cinemaId] there (which is the myuci content backend's own slug).
   final int? webticLocalId;
 
@@ -306,6 +305,18 @@ class Cinema {
     CinemaChain.webtic => name,
     CinemaChain.twoTickets => name,
   };
+
+  /// How long after a showing starts its seat map can still be opened. The
+  /// Space keeps answering for a while (seen live on 27 Dec 2026: fine until
+  /// 14.6 minutes in, 404 from 15 on); the others close at the start.
+  Duration get _seatMapGrace => chain == CinemaChain.theSpace
+      ? const Duration(minutes: 15)
+      : Duration.zero;
+
+  /// Whether a showing that starts at [startTime] is too far along for its
+  /// seat map to be opened.
+  bool isSeatMapClosed(DateTime startTime, DateTime now) =>
+      !now.isBefore(startTime.add(_seatMapGrace));
 
   /// A cinema is the same cinema iff same id within the same chain (ids are
   /// namespaced per chain, e.g. numeric for The Space, slugs for UCI) -

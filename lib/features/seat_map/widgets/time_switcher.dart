@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/models/cinema.dart';
 import '../../../core/models/film.dart';
 import '../../../core/theme/app_theme.dart';
 import 'self_scrolling_chip_row.dart';
 
 /// Horizontal strip of every showtime this film has today, so switching
 /// between them doesn't mean going back to the film list and tapping again.
-/// A session that's sold out or already started is shown (still useful as a
-/// record of the day) but not selectable - same rule as the film list.
+/// A session that's sold out or too far along (see [Cinema.isSeatMapClosed])
+/// is shown (still useful as a record of the day) but not selectable - same
+/// rule as the film list.
 ///
 /// Scrolls the selected time into view on its own - with many showtimes,
 /// jumping straight to the seat map for one of the last ones would otherwise
@@ -17,6 +19,7 @@ import 'self_scrolling_chip_row.dart';
 class TimeSwitcher extends StatelessWidget {
   const TimeSwitcher({
     super.key,
+    required this.cinema,
     required this.sessions,
     required this.selectedSessionId,
     required this.now,
@@ -27,6 +30,7 @@ class TimeSwitcher extends StatelessWidget {
   // good enough to estimate where the selected one roughly is.
   static const _estimatedItemExtent = 78.0;
 
+  final Cinema cinema;
   final List<Session> sessions;
   final String selectedSessionId;
   final DateTime now;
@@ -42,7 +46,9 @@ class TimeSwitcher extends StatelessWidget {
       estimatedItemExtent: _estimatedItemExtent,
       chipBuilder: (context, index, session, selectedKey) {
         final isSelected = session.sessionId == selectedSessionId;
-        final disabled = session.isSoldOut || now.isAfter(session.startTime);
+        final disabled =
+            session.isSoldOut ||
+            cinema.isSeatMapClosed(session.startTime, now);
         return ChoiceChip(
           key: selectedKey,
           selected: isSelected,

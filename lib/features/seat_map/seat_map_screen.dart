@@ -258,6 +258,7 @@ class _SeatMapScreenState extends ConsumerState<SeatMapScreen> {
             ),
             const SizedBox(height: 2),
             TimeSwitcher(
+              cinema: widget.args.cinema,
               sessions: _selectedGroup.sessions,
               selectedSessionId: _selectedSessionId,
               now: now,
