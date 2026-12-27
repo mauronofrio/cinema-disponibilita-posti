@@ -14,8 +14,8 @@ class TwoTicketsPerformance {
   final String eventId;
   final DateTime startTime;
 
-  /// The time exactly as sent ("21.30") - the booking link and the seats
-  /// call both want it in this form.
+  /// The time exactly as sent ("21:30", or "21.30" as it used to be) -
+  /// reused as-is in the booking link.
   final String rawTime;
   final String hall;
 
@@ -45,6 +45,9 @@ final _push = RegExp(r'orariServer\.push\(\{(.*?)\}\);', dotAll: true);
 final _serverEse = RegExp(r'serverEse:\s*"([^"]*)"');
 final _portEse = RegExp(r'portEse:\s*"([^"]*)"');
 
+// "21.30" until late 2026, "21:30" since - the site's own JS accepts both.
+final _timeSeparator = RegExp('[.:]');
+
 String? _field(String block, String name) => RegExp(
   '\\b$name:\\s*["\']?([^,"\'\\n]*)',
 ).firstMatch(block)?.group(1)?.trim();
@@ -66,7 +69,7 @@ TwoTicketsCheckoutPage parseTwoTicketsCheckoutPage(String html) {
     final time = _field(block, 'ora');
     if (id == null || date == null || time == null) continue;
     final day = DateTime.tryParse(date);
-    final hm = time.split('.');
+    final hm = time.split(_timeSeparator);
     final hour = int.tryParse(hm.first);
     final minute = hm.length > 1 ? int.tryParse(hm[1]) : 0;
     if (day == null || hour == null || minute == null) continue;

@@ -86,6 +86,18 @@ void main() {
         "data: '2026-10-20', ora: '21.00', sala: \"A\", postiLiberi: $free, "
         "is3D: false, isVO: $vo, isAtmos: false, titolo: \"\" });";
 
+    test('this is the actual regression case: the site switched "ora" from '
+        '"21.00" to "21:00" (Dec 2026) and every showing of every 2Tickets '
+        'venue was dropped - both spellings must read the same', () {
+      for (final time in ['21.00', '21:00']) {
+        final p = parseTwoTicketsCheckoutPage(
+          push(5).replaceFirst('21.00', time),
+        ).performances.single;
+        expect(p.startTime, DateTime(2026, 10, 20, 21), reason: time);
+        expect(p.rawTime, time);
+      }
+    });
+
     test('0 free seats is a real sold-out flag', () {
       expect(parseTwoTicketsCheckoutPage(push(0)).performances.single.isSoldOut,
           isTrue);
