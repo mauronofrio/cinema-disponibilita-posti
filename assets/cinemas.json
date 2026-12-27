@@ -1065,7 +1065,8 @@
     "lat": 45.4175776,
     "lng": 12.3700125,
     "chain": "eighteenTickets",
-    "host": "astra.ccvenezia.18tickets.it"
+    "host": "astra.ccvenezia.18tickets.it",
+    "minAppVersion": "999.0.0"
   },
   {
     "cinemaId": "giorgione-movie-dessai-venezia",
@@ -1075,7 +1076,8 @@
     "lat": 45.441298,
     "lng": 12.3369407,
     "chain": "eighteenTickets",
-    "host": "giorgione.ccvenezia.18tickets.it"
+    "host": "giorgione.ccvenezia.18tickets.it",
+    "minAppVersion": "999.0.0"
   },
   {
     "cinemaId": "multisala-rossini-venezia",
@@ -1085,7 +1087,8 @@
     "lat": 45.4352373,
     "lng": 12.3331236,
     "chain": "eighteenTickets",
-    "host": "rossini.ccvenezia.18tickets.it"
+    "host": "rossini.ccvenezia.18tickets.it",
+    "minAppVersion": "999.0.0"
   },
   {
     "cinemaId": "multisala-rivoli-verona",

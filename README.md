@@ -26,7 +26,7 @@ Nata per risolvere due fastidi delle app ufficiali: l'etichetta "oggi" che a vol
 ## Cinema supportati
 
 <!-- cinema-counts:start -->
-**636 cinema supportati** · The Space 35 · UCI 32 · 18tickets 202 · Webtic 345 · 2Tickets 22
+**633 cinema supportati** · The Space 35 · UCI 32 · 18tickets 199 · Webtic 345 · 2Tickets 22
 <!-- cinema-counts:end -->
 
 | Catena | Copertura |
