@@ -1034,7 +1034,8 @@
     "lat": 45.4208343,
     "lng": 11.8805344,
     "chain": "eighteenTickets",
-    "host": "astra.multiastra.18tickets.it"
+    "host": "astra.multiastra.18tickets.it",
+    "scheduleFromFilmPages": true
   },
   {
     "cinemaId": "cinema-esperia-padova",
@@ -1214,7 +1215,8 @@
     "lat": 46.061558,
     "lng": 11.125172,
     "chain": "eighteenTickets",
-    "host": "roma.cineworld.18tickets.it"
+    "host": "roma.cineworld.18tickets.it",
+    "minAppVersion": "999.0.0"
   },
   {
     "cinemaId": "cinema-lumiere-bologna",
@@ -1864,7 +1866,8 @@
     "lat": 45.4541227,
     "lng": 9.2083301,
     "chain": "eighteenTickets",
-    "host": "ilcinemino.ilcinemino.18tickets.it"
+    "host": "ilcinemino.ilcinemino.18tickets.it",
+    "scheduleFromFilmPages": true
   },
   {
     "cinemaId": "cinemars-andria",
@@ -2044,7 +2047,8 @@
     "lat": 46.5004885,
     "lng": 11.3560006,
     "chain": "eighteenTickets",
-    "host": "capitol.filmclub.18tickets.it"
+    "host": "capitol.filmclub.18tickets.it",
+    "scheduleFromFilmPages": true
   },
   {
     "cinemaId": "cinema-centrale-viareggio",
@@ -3381,7 +3385,8 @@
     "lat": 45.0739563,
     "lng": 7.6200513,
     "chain": "eighteenTickets",
-    "host": "massaua.18tickets.it"
+    "host": "massaua.18tickets.it",
+    "minAppVersion": "999.0.0"
   },
   {
     "cinemaId": "metropolis",
@@ -6570,5 +6575,27 @@
     "host": "www.webtic.it",
     "webticLocalId": 5353,
     "webticCatalogSource": "fullSchedulePortal"
+  },
+  {
+    "cinemaId": "webtic-7575",
+    "name": "Massaua Cityplex - Torino",
+    "slug": "massaua",
+    "address": "Piazza Massaua 9, 10141, Torino, TO",
+    "lat": 45.0739563,
+    "lng": 7.6200513,
+    "chain": "webtic",
+    "host": "www.webtic.it",
+    "webticLocalId": 7575,
+    "webticCatalogSource": "fullSchedulePortal"
+  },
+  {
+    "cinemaId": "cinema-centrale-udine",
+    "name": "Cinema Centrale - Udine",
+    "slug": "cinema-centrale-udine",
+    "address": "Via Poscolle 8, 33100 Udine UD",
+    "lat": 46.0616254,
+    "lng": 13.2325812,
+    "chain": "eighteenTickets",
+    "host": "centrale.cec.18tickets.it"
   }
 ]
