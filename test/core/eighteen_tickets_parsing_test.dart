@@ -510,4 +510,32 @@ void main() {
       },
     );
   });
+
+  test('this is the actual regression case: Cinema Modernissimo (Bologna) is '
+      'drawn freehand in pixels, with no screen element and staggered rows - '
+      'it used to crash; now row A is the front one and each seat step is '
+      'one column', () {
+    String seat(String row, int n, int x, int y) =>
+        "<g class='posto area674' cursor='pointer' data-area='PT' "
+        "data-couch='0' data-note='' data-row='$row' data-seat='$n' "
+        "id='g_${y}_$x' transform=''>\n<rect fill='#c4c4c4' height='20' "
+        "id='${y}_$x' rx='5' ry='5' width='20' x='$x' y='$y'></rect></g>";
+    final svg = [
+      for (var i = 0; i < 4; i++) seat('B', i + 1, 195 + i * 32, 161),
+      for (var i = 0; i < 4; i++) seat('A', i + 1, 210 + i * 33, 129),
+    ].join('\n');
+    final map = parseEighteenTicketsSeatMap(
+      EighteenTicketsSeatMapPayload(
+        theaterSvg: svg,
+        occupancyJson: '{"bought":[{"sid":1,"x":227,"y":161}]}',
+      ),
+    );
+    expect(map.rows.map((r) => r.rowLabel), ['A', 'B']);
+    expect(map.totalColumns, lessThanOrEqualTo(5));
+    expect(map.totalSeatCount, 8);
+    expect(map.occupiedSeatCount, 1);
+    final b = map.rows[1].seats.whereType<Seat>().toList();
+    expect(b.map((s) => s.name), ['B1', 'B2', 'B3', 'B4']);
+    expect(b[1].status, SeatStatus.occupied);
+  });
 }

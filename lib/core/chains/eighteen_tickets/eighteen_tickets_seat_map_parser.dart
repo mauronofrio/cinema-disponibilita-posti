@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import '../../models/seat_map.dart';
 
@@ -142,6 +143,36 @@ SeatStatus _statusFor(
   return isAccessibility ? SeatStatus.accessibility : SeatStatus.available;
 }
 
+/// Columns for a room drawn in pixels instead of on a grid: rows are
+/// staggered by a few pixels each, so one column per distinct x would give
+/// Modernissimo 204 columns for its 20-seat rows. The typical distance
+/// between neighbouring seats is taken as one column instead; two seats of
+/// a row never share one.
+Map<_RawSeat, int> _freehandColumns(Iterable<List<_RawSeat>> rows) {
+  final sortedRows = [
+    for (final row in rows) [...row]..sort((a, b) => a.x.compareTo(b.x)),
+  ];
+  final gaps = [
+    for (final row in sortedRows)
+      for (var i = 1; i < row.length; i++)
+        if (row[i].x > row[i - 1].x) row[i].x - row[i - 1].x,
+  ]..sort();
+  final pitch = gaps.isEmpty ? 1.0 : gaps[gaps.length ~/ 2];
+  final minX = sortedRows
+      .map((row) => row.first.x)
+      .fold(double.infinity, math.min);
+  final columns = <_RawSeat, int>{};
+  for (final row in sortedRows) {
+    var previous = 0;
+    for (final seat in row) {
+      final column = ((seat.x - minX) / pitch).round() + 1;
+      previous = math.max(column, previous + 1);
+      columns[seat] = previous;
+    }
+  }
+  return columns;
+}
+
 /// Parses a `theater/{id}.svg` layout together with a `seats/{id}`
 /// occupancy response into the same [SeatMap] shape the UI already renders
 /// for the other two chains.
@@ -189,9 +220,12 @@ SeatMap parseEighteenTicketsSeatMap(EighteenTicketsSeatMapPayload payload) {
       ),
     );
   }
-  final screenY = double.parse(
-    _screenYRe.firstMatch(payload.theaterSvg)!.group(1)!,
-  );
+  // No screen element means a room drawn freehand in pixels (Modernissimo -
+  // Bologna): the screen is at the top, and columns need [_freehandColumns].
+  final screenMatch = _screenYRe.firstMatch(payload.theaterSvg);
+  final screenY = screenMatch == null
+      ? 0.0
+      : double.parse(screenMatch.group(1)!);
 
   final occupancy = json.decode(payload.occupancyJson) as Map<String, dynamic>;
   final busyBySeatId = <String, Set<String>>{
@@ -200,12 +234,6 @@ SeatMap parseEighteenTicketsSeatMap(EighteenTicketsSeatMapPayload payload) {
           .map(_busySeatId)
           .toSet(),
   };
-
-  final distinctX = rawSeats.map((s) => s.x).toSet().toList()..sort();
-  final columnForX = {
-    for (var i = 0; i < distinctX.length; i++) distinctX[i]: i + 1,
-  };
-  final totalColumns = distinctX.length;
 
   // Not-for-sale seats (see _RawSeat.isNotForSale) are dropped before
   // grouping into rows, not just before rendering. Multisala Massimo -
@@ -230,6 +258,18 @@ SeatMap parseEighteenTicketsSeatMap(EighteenTicketsSeatMapPayload payload) {
     final rowKey = seat.row == 'DD' ? 'A' : seat.row;
     byRow.putIfAbsent(rowKey, () => []).add(seat);
   }
+  final Map<_RawSeat, int> columnForSeat;
+  if (screenMatch == null) {
+    columnForSeat = _freehandColumns(byRow.values);
+  } else {
+    final distinctX = rawSeats.map((s) => s.x).toSet().toList()..sort();
+    final columnForX = {
+      for (var i = 0; i < distinctX.length; i++) distinctX[i]: i + 1,
+    };
+    columnForSeat = {for (final s in saleableSeats) s: columnForX[s.x]!};
+  }
+  final totalColumns = columnForSeat.values.fold(0, math.max);
+
   final distanceFromScreen = {
     for (final entry in byRow.entries)
       entry.key:
@@ -260,7 +300,7 @@ SeatMap parseEighteenTicketsSeatMap(EighteenTicketsSeatMapPayload payload) {
       for (var i = 0; i < byX.length; i++) byX[i]: i + 1,
     };
     for (final raw in seatsInRow) {
-      final column = columnForX[raw.x]!;
+      final column = columnForSeat[raw]!;
       final label = numbersCollide ? '${positionForSeat[raw]}' : raw.seatNumber;
       slots[column - 1] = Seat(
         rowIndex: rowIndex,
